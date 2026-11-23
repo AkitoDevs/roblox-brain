@@ -16,3 +16,4 @@ tags: ui header glint button pressable glossy gradient richtext stroke metallic 
 - **Tinted outlines:** on coloured buttons, stroke text and borders with a dark shade of the fill hue rather than black.
 - **RichText outlines:** a stroke tag with miter joins gives each label its own sharp outline without a UIStroke (thickness about 7 for titles, 4 to 5 for labels, 2 to 3 for small text).
 - **Metallic and gradient text:** a vertical UIGradient on a TextLabel colours the glyphs (silver, gold, purple ramps).
+- **Unverified tip (billboards):** a BillboardGui's world-space offset is applied in the adornee part's own rotated frame, so a world direction drifts sideways when the part is rotated. Convert the world direction into the part's object space first, and update it after the camera moves each frame so it never trails.

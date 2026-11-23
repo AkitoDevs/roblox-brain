@@ -22,3 +22,4 @@ tags: animation r6 spline catmull-rom grip weld motor6d transform keyframesequen
 - The HumanoidRootPart pose in a clip is ignored. Key root motion on the Torso pose.
 - A clip registered at runtime shows nothing until its Length is above 0, plus one frame after Play. Preload clips before they're needed.
 - To hold a pose for a capture: Play, AdjustSpeed(0), set TimePosition, then StepAnimations(0).
+- **Unverified tip:** walk and run cycles that slide or moonwalk usually share one fixed playback divisor. Record, with each animation set, the movement speed the cycle was authored for, and on `Humanoid.Running` set the track speed to actual speed divided by that authored speed (clamped, for example 0.4 to 1.6). Author each cycle for the speed that character type really uses.
