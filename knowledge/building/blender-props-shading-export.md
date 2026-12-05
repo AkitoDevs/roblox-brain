@@ -20,3 +20,10 @@ tags: blender fbx export import 3d meshpart triangle limit decimate shade smooth
 - If the whole model arrives one colour, the pieces weren't separated. If the size is wrong, scale in Studio or change the export scale and re-export.
 
 **Quality checks:** silhouette matches the reference from front and side; one mesh per colour region; every mesh under the triangle limit; smooth curves with intended hard edges; in Studio every piece imported, anchored, sensibly sized and individually coloured.
+
+**Text and modifiers (untested):** convert font curves to mesh before export, and export with modifiers applied so bevels survive.
+
+**If a prop does get UVs**
+- After unwrapping boxy props, planks, trims and panels, straighten the islands so textures don't skew, and look at the UV layout rather than trusting a "finished" result.
+- Automatic unwrap add-ons that draw on the GPU may fail in headless Blender; Smart UV Project plus manual cleanup is the fallback.
+- High-to-low baking: Blender's own bake with "selected to active", with an image node in the low-poly material.

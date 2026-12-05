@@ -26,3 +26,5 @@ Starting values from study, to be tuned in Play.
 **Make parryable attacks readable.** Show a visible windup before the hit check (about 0.3 s is only a starting value; tune in Play). A check on the same frame as the key press can only be parried by guessing.
 
 **Dodge.** Start the roll and its effects on the client immediately. The server sets an invincible-until time (roll start + about 0.25 s + about 0.08 s grace) and the hit check rejects hits inside it. Never use a ForceField for this.
+
+**Reward moments (untested):** keep reward animations under about 10% of play time, and don't celebrate a net loss.
