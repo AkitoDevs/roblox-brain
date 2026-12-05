@@ -1,13 +1,18 @@
 ---
-title: Scripted poses on rigs using animation constraints (unverified)
+title: Scripted poses on rigs using animation constraints
 topic: animation/r15-animation-constraints
 scope: generic
 source: community-lesson
-tags: animation r15 animationconstraint motor6d transform tween preSimulation pose avatar
+tags: animation r15 animationconstraint motor6d transform tween preSimulation pose avatar joint upgrade
 ---
 # Scripted poses on rigs using animation constraints
 
-Every line here is labelled **Unverified tip:** because it comes from a single outside report, is rig-dependent, and has not been tested by us. Test it in Studio on your own avatar first.
+R15 player characters spawn with AnimationConstraints instead of Motor6Ds when the avatar joint upgrade is enabled (checked against the Creator Hub reference). Code that only looks for Motor6D, or that poses a joint through `C0`, can then do nothing.
 
-- **Unverified tip:** on some current R15 avatars the joints are animation constraints rather than motors, and tweening a joint offset then silently shows nothing.
-- **Unverified tip:** if that happens, write each joint's transform every frame right after the animator runs (the pre-simulation step), find joints by the part they move rather than by name, and stop the avatar's own animations while your scripted one plays.
+- **Find joints as either class:** accept `Motor6D` and `AnimationConstraint`. An `IsA("Motor6D")` filter misses the new joints.
+- **Write `Transform`, not `C0`.** An AnimationConstraint works from its attachments plus `Transform`.
+- **Write it in `RunService.PreSimulation`, every frame.** The Animator usually overwrites `Transform` after `PreAnimation` and before `PreSimulation`, and joint transforms are applied as a batch after `PreSimulation`. A one-off write or tween is lost on the next animated frame.
+- **To mix with a playing animation,** read the Animator's value in that step and blend from it.
+- **Unverified tip:** finding joints by the part they move rather than by name is safer on unusual rigs, and stopping the avatar's own animations may be needed while a full-body scripted pose plays.
+
+Test on your own avatar, and judge poses in a playtest.

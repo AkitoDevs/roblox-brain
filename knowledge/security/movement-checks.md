@@ -17,6 +17,8 @@ Clients own their character's physics, so an exploiter can move faster than Walk
 
 **Check again at the moment of value.** Periodic samples leave gaps, and an exploiter can deliver a flag, coin or objective in between. In the server handler that pays out (scoring, delivery, purchase), run the teleport check right then against the last known good position before granting anything.
 
+**Unverified tip: client-reported landings.** When a client reports an event such as a landing, the server still sees that character a fraction of a second in the past, so a fast fall can read several studs wrong. Check a reported fall height against the peak height the server saw and the floor height found by a downward raycast from the server position, not the current server position.
+
 **Respond proportionally:**
 - Rubber-band: move them back with `character:PivotTo(lastGoodCFrame)`.
 - Cancel the gain: a flagged player carrying an objective drops it.

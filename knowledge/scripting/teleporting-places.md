@@ -3,7 +3,7 @@ title: Teleporting between places
 topic: scripting/teleporting-places
 scope: generic
 source: maintainer-skill
-tags: teleport teleportservice teleportasync teleportoptions place places universe lobby match reserved server private party teleport data teleportinitfailed setteleportgui getjoindata
+tags: teleport teleportservice teleportasync teleportoptions reservedserverid privateserverid studio test place places universe lobby match reserved server private party teleport data teleportinitfailed setteleportgui getjoindata
 ---
 # Teleporting between places
 
@@ -11,7 +11,7 @@ An experience can have several places (a lobby and match places). Move players b
 
 **Facts first**
 - `TeleportAsync` runs on the server only. A client that wants to go somewhere fires a remote, and the server decides.
-- It does not work in Studio playtests; test teleports in a published game.
+- `TeleportAsync` can be tested in Studio's Test and Team Test modes without publishing (limits: scripting/reserved-teleports).
 - Players teleported in one call travel together, so pass the whole party in one list.
 - It can fail (place busy, network trouble). Wrap it in pcall, retry a few times, and handle `TeleportInitFailed`.
 
@@ -21,7 +21,7 @@ An experience can have several places (a lobby and match places). Move players b
 
 	local function teleport(players: {Player}, placeId: number, data: {[string]: any}?, private: boolean?)
 		local options = Instance.new("TeleportOptions")
-		if private then options.ShouldReserveServer = true end -- a fresh server just for this group
+		if private then options.ReservedServerId = game:GetService("HttpService"):GenerateGUID(false) end -- a fresh server just for this group
 		if data then options:SetTeleportData(data) end
 		for attempt = 1, 3 do
 			local ok, err = pcall(function()
@@ -56,7 +56,8 @@ An experience can have several places (a lobby and match places). Move players b
 2. When enough are queued, the lobby server teleports the group with `private = true` so they share a fresh match server.
 3. The match place runs its round, saves results, then teleports everyone back to the lobby place.
 
+Reserved servers and Studio testing: see scripting/reserved-teleports.
+
 **Polish**
 - A LocalScript can call `TeleportService:SetTeleportGui(screenGui)` so the player sees your loading screen during the trip, and the destination can show the same screen from ReplicatedFirst.
 - Tell the player when a teleport fails instead of leaving them on a frozen pad.
-- `ReserveServerAsync` is deprecated; use TeleportOptions instead.

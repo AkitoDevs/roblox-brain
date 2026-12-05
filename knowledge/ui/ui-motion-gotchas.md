@@ -15,6 +15,10 @@ Engine behaviours to check before judging how a UI animation feels.
 
 **The newest tween wins.** Starting a new tween on the same property cancels the old one, and the old one's Completed fires with a Cancelled state. Any "then hide it" or "then destroy it" step on Completed has to check that the state is Completed, or a quick re-open is hidden by the old close.
 
+**This includes planned follow-ups.** A second stage on the same property, even with a `DelayTime`, cancels the first as soon as it is played. Start it from the first tween's Completed (state Completed). Tweens on different properties of one object can run together.
+
+**Completed may already be gone.** If code yields first (for example a `task.wait` as long as the tween) and then waits on Completed, the event may have fired and the thread hangs with no error, freezing any queue behind it. Check `tween.PlaybackState` and wait only while it is Begin, Delayed or Playing.
+
 **Reduced Motion.** Read GuiService.ReducedMotionEnabled before any slide, pop, shake or looping decoration. When it's on, use a short fade or an instant change instead, and keep the information (colour, text, icon) the same. Listen for it changing rather than reading it once.
 
 Status words still apply: a tween that ran is Executed; how it feels is judged in Play by the person you're building for.

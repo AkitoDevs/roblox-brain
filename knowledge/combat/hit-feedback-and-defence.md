@@ -23,4 +23,6 @@ Starting values from study, to be tuned in Play.
 
 **Block and parry.** The server records when block was pressed. The first ~0.18 s (plus ~0.05 s grace) is the parry window: no damage and the attacker is staggered. After that it is a block with chip damage. Frontal hits only. Parry cooldown around 0.6 s. Log press time, hit time and verdict while tuning.
 
+**Make parryable attacks readable.** Show a visible windup before the hit check (about 0.3 s is only a starting value; tune in Play). A check on the same frame as the key press can only be parried by guessing.
+
 **Dodge.** Start the roll and its effects on the client immediately. The server sets an invincible-until time (roll start + about 0.25 s + about 0.08 s grace) and the hit check rejects hits inside it. Never use a ForceField for this.

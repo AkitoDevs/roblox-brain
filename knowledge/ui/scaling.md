@@ -15,6 +15,7 @@ Players use phones, tablets, consoles and large monitors, so UI must not depend 
 - Cap extremes with UISizeConstraint (MinSize/MaxSize) so panels do not become huge on 4K or tiny on phones.
 - For text, use TextScaled with a UITextSizeConstraint, or size text from the parent's AbsoluteSize.
 - Lists: UIListLayout or UIGridLayout with AutomaticSize on the container, rather than computing heights by hand.
+- With AutomaticSize, UIPadding is added on top of a UISizeConstraint MinSize (tested: MinSize 48 plus 10 + 10 padding drew 68 px high). Subtract the padding from MinSize, or drop MinSize and reach the tap height with padding plus content.
 - Strokes and corners: UICorner supports Scale radius; UIStroke thickness is in pixels, so scale it with a UIScale or compute it from screen size.
 - Always check the result in Studio's device emulator (a phone in portrait and landscape, plus a wide monitor) before calling UI done. **Restart the playtest after switching devices:** the viewport can change after scripts start, so sizes computed from `Camera.ViewportSize` at startup go stale.
 - Measure the drawn size, not the property: `AbsoluteSize` already includes every ancestor UIScale. On phones keep tap targets at least about 44 px drawn and text at least about 14 px drawn.
