@@ -24,3 +24,4 @@ These are engine behaviours that cause silent bugs in combat and cutscenes.
 **Ownership**
 - In a live game, an animation plays only if the experience's owner (the user or the group) owns it or has been granted access.
 - Studio hides this, because it loads your own uploads. "Works" means it played for a non-owner account in a live server. Until that has been checked, call it "Studio-only".
+- After a game or its animations change owner (untested), the usual sign is a tool held in the default arm-out pose, with no attack motion and no obvious error. Compare each animation's creator with the experience's owner, upload the animations again under the new owner, and swap the ids.

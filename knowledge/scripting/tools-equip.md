@@ -53,3 +53,4 @@ Animations loaded on the local player's own Animator replicate to everyone, so t
 - `ManualActivationOnly = true` stops clicks from firing `Activated`; call `tool:Activate()` yourself (for example from a mobile button).
 - Hide the default hotbar with `StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false)` in a LocalScript if you build your own; equip through `humanoid:EquipTool` via a remote.
 - Set `ToolTip` and `TextureId` so the hotbar slot reads well.
+- A Handle that enters Workspace below `FallenPartsDestroyHeight` is deleted on equip (untested).

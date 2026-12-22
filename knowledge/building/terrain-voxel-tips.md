@@ -1,9 +1,9 @@
 ---
-title: Terrain voxel surface height
+title: Terrain voxel surface height and grass through floors
 topic: building/terrain-voxel-tips
 scope: generic
 source: community-lesson
-tags: terrain writevoxels smooth terrain voxel occupancy resolution surface height buried parts
+tags: terrain writevoxels smooth terrain voxel occupancy resolution surface height buried parts grass blades decoration poke through floor leafygrass
 ---
 # Terrain voxel surface height
 
@@ -23,3 +23,7 @@ In this test the surface was about 2 studs (half a voxel) above occupancy × res
 - Converting a target surface height to occupancy: subtract half the resolution from the height above the layer bottom, then divide by the resolution.
 - Or raycast down onto the terrain after writing it and place parts at the hit height.
 - Other resolutions, stacked layers and slopes were not tested, so measure those before relying on the offset.
+
+**Grass through floors (reported by several developers, not tested by us)**
+- Animated blades grow only on the Grass material, and they draw through parts above them.
+- Lower the terrain under a building below the floor top. Then repaint the voxels under it, and about one voxel (4 studs) around it, with a material that has no blades. A worn dirt ring looks natural, and LeafyGrass stays green.

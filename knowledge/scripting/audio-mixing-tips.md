@@ -7,7 +7,7 @@ tags: mixing duck ducking loudness normalise mono phone speaker licence voice ro
 ---
 # Audio mixing and sound-key tips
 
-Every line here is labelled **Unverified tip:** because it comes from outside reading and has not been tested by us (and nothing was listened to).
+Lines labelled **Unverified tip:** are marked that way because they come from outside reading and have not been tested by us (and nothing was listened to).
 
 - **Unverified tip:** make ducking a named request with an expiry. A system asks "lower music by this much for this long" and the mixer restores the level when the request ends, so a cancelled scene can't leave the music quiet.
 - **Unverified tip:** normalise loudness across your sound effects so a new sound isn't louder than the rest, and check the mix in mono on a phone speaker, since many players listen that way.
@@ -18,3 +18,4 @@ Every line here is labelled **Unverified tip:** because it comes from outside re
 
 Check Roblox's audio asset rules (what you may upload and use) in the official documentation before shipping any audio.
 - **Unverified tip:** a freshly created Sound can start a few hundred milliseconds late if no other Sound with that SoundId exists on the client, even when the asset played earlier. Keep one silent, never-played holder Sound per short sound id alive on each client (for example in a folder under SoundService), including ids that appear at runtime. Skip holders for long assets such as music.
+- **From the Roblox docs (not tested by us):** several short effects can share one upload. Leave silent gaps between them, turn on `PlaybackRegionsEnabled` on a cloned Sound, and set `PlaybackRegion` to that effect's start and end in seconds. It stops exactly at the end. Equal start and end values switch the region off.

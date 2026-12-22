@@ -15,6 +15,7 @@ Tune the numbers before writing gameplay code. Keep one config: base income; per
 - Buy max: walk real prices up to the balance or max level; the log formula goes off by one.
 - Rebirth k needs R0 × r^k. Multiplier: additive 1 + k × p (wait ratio climbs from r/(1+p) toward r) or multiplicative q^k (constant r/q).
 - Offline pay: floor(min(away, cap) × rate × efficiency).
+- Unclaimed offline pay carried to the next visit (untested): add only the time that still fits under the cap and compute the pay from that added time. If the time is capped but the carried cash is not, a player who keeps declining builds an endless pot.
 
 **Worked example (recomputed by script):** income 1, upgrades 10 × 1.15^n adding 1 per second, 40 levels, R0 1e6, p 0.5. All levels take 9 min 49 s. With r = 3, rebirth 8 waits 137 days; with r = 1.8, about 3 days 20 hours.
 

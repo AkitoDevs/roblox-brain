@@ -3,7 +3,7 @@ title: Purchases, saving and teleport tips (unverified)
 topic: scripting/purchases-data-teleport-tips
 scope: generic
 source: community-lesson
-tags: process receipt developer product not processed yet datastore settings overwrite studio test store teleport retry stamp
+tags: process receipt developer product not processed yet datastore settings overwrite new field lost rejoin studio test store teleport retry stamp
 ---
 # Purchases, saving and teleport tips
 
@@ -16,3 +16,4 @@ Lines marked **Unverified tip:** come from outside reading and have not been tes
 - **Unverified tip:** a Studio playtest with API access writes to the same DataStores as live servers. Choose the store name with `RunService:IsStudio()` so tests use a separate store, and skip bans in Studio while still logging them, flagged as a test.
 - **Unverified tip:** an admin panel that runs a command and instantly requests data can trip its own remote's rate limit. Wait slightly longer than the limit, and give the data request its own slower limit.
 - **Unverified tip:** a failing `TeleportAsync` can both throw into `pcall` and fire `TeleportInitFailed`, scheduling two retries. Keep one job per player with a stamp number; each retry bumps the stamp and a delayed retry runs only if its stamp is still current. Add a watchdog for teleports that neither fail nor leave.
+- **Unverified tip:** a new saved setting can work all session and be gone after rejoining, when the save function copies a fixed list of fields. Add the field to the defaults, the load check, the client copy and the save list together, then prove it with a real save, leave and rejoin.

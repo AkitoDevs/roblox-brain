@@ -17,3 +17,4 @@ Everything the client sends can be forged. The server decides outcomes.
 - A RemoteFunction invoked server-to-client can be made to hang or error by the client. Prefer RemoteEvents for server-to-client, and never yield the server on a client reply without a timeout.
 - Keep server logic in ServerScriptService or ServerStorage modules; only put what clients must see in ReplicatedStorage.
 - Gate any developer cheat or QA remote behind a server-side check (for example Studio-only or an explicit allowlist) and remove it from live builds.
+- Staff-only titles and perks (untested): grant them from a server check on every join (creator id, `Player:GetRankInGroupAsync` or a server-only id list) and leave them out of saving and loading. Then a title can't outlive the role or leak in through old data.
