@@ -1,5 +1,5 @@
 ---
-title: VFX recipes: screen effects, auras, portals and ambient
+title: VFX recipes (screen effects, auras, portals and ambient)
 topic: vfx/recipes-screen-aura-portal
 scope: generic
 source: maintainer-skill

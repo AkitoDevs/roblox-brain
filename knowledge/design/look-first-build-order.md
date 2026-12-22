@@ -1,5 +1,5 @@
 ---
-title: Look first, detail last: scene build order
+title: Look first, detail last (scene build order)
 topic: design/look-first-build-order
 scope: generic
 source: maintainer-skill

@@ -1,5 +1,5 @@
 ---
-title: Universal UI rules: readability and consistency
+title: Universal UI rules (readability and consistency)
 topic: ui/universal-rules-readability
 scope: generic
 source: maintainer-skill

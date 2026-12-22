@@ -1,5 +1,5 @@
 ---
-title: Directed, not assembled: avoiding 3D defaults
+title: Directed, not assembled (avoiding 3D defaults)
 topic: design/avoid-defaults
 scope: generic
 source: maintainer-skill

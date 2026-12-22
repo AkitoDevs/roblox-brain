@@ -1,5 +1,5 @@
 ---
-title: Simulator UI: icons, fonts, studs and comparison
+title: Simulator UI (icons, fonts, studs and comparison)
 topic: ui/simulator-icons-fonts-studs
 scope: generic
 source: maintainer-skill

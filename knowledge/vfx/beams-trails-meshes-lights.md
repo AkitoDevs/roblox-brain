@@ -1,5 +1,5 @@
 ---
-title: VFX building blocks: beams, trails, meshes and lights
+title: VFX building blocks (beams, trails, meshes and lights)
 topic: vfx/beams-trails-meshes-lights
 scope: generic
 source: maintainer-skill

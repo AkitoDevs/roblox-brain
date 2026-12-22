@@ -1,5 +1,5 @@
 ---
-title: Simulator economy: formulas and pacing
+title: Simulator economy (formulas and pacing)
 topic: design/simulator-economy-maths
 scope: generic
 source: maintainer-skill

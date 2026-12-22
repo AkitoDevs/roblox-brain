@@ -1,5 +1,5 @@
 ---
-title: VFX runtime: events, transforms and hygiene
+title: VFX runtime (events, transforms and hygiene)
 topic: vfx/runtime-events-transforms
 scope: generic
 source: maintainer-skill

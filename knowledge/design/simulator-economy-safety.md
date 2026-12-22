@@ -1,5 +1,5 @@
 ---
-title: Simulator economy: server rules and checks
+title: Simulator economy (server rules and checks)
 topic: design/simulator-economy-safety
 scope: generic
 source: maintainer-skill

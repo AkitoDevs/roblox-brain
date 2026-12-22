@@ -1,5 +1,5 @@
 ---
-title: UI construction: shadows, slots, borders and hygiene
+title: UI construction (shadows, slots, borders and hygiene)
 topic: ui/construction-shadows-slots
 scope: generic
 source: maintainer-skill
