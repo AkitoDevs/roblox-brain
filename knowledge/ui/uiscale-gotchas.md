@@ -1,5 +1,5 @@
 ---
-title: UIScale gotchas: one per object, shared tweens, full-width bars
+title: UIScale gotchas (one per object, shared tweens, full-width bars)
 topic: ui/uiscale-gotchas
 scope: generic
 source: community-lesson
